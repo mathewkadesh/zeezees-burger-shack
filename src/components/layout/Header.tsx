@@ -1,0 +1,60 @@
+import { NavLink } from 'react-router-dom'
+import { Flame, Phone } from 'lucide-react'
+import { cn } from '../../lib/cn'
+import { ORDER_URL, PHONE, PHONE_TEL } from '../../config/site'
+import { Button } from '../ui/Button'
+
+const NAV_LINKS = [
+  { to: '/menu', label: 'Menu' },
+  { to: '/deals', label: 'Deals' },
+  { to: '/about', label: 'About' },
+  { to: '/gallery', label: 'Gallery' },
+  { to: '/contact', label: 'Contact' },
+]
+
+export function Header() {
+  return (
+    <header className="border-grease bg-soot/95 sticky top-0 z-40 border-b shadow-sm backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <NavLink
+          to="/"
+          className="flex items-center gap-2 font-display text-lg font-black tracking-tight text-bone uppercase"
+        >
+          <Flame aria-hidden="true" size={20} strokeWidth={1.5} className="text-ember" />
+          ZeeZee&rsquo;s
+        </NavLink>
+
+        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                cn(
+                  'font-body text-sm font-semibold uppercase tracking-[0.04em] transition-colors',
+                  isActive ? 'text-ember' : 'text-bone hover:text-ember',
+                )
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={`tel:${PHONE_TEL}`}
+            aria-label={`Call ${PHONE}`}
+            className="text-bone hover:text-ember hidden items-center gap-1.5 font-mono text-sm sm:flex"
+          >
+            <Phone aria-hidden="true" size={16} strokeWidth={1.5} />
+            {PHONE}
+          </a>
+          <Button href={ORDER_URL} target="_blank" rel="noreferrer" className="text-xs sm:text-sm">
+            Order Online
+          </Button>
+        </div>
+      </div>
+    </header>
+  )
+}

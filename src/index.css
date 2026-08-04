@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/archivo/wdth.css"; /* wght + wdth axes for the expanded display face */
+@import "@fontsource-variable/chivo";
+@import "@fontsource-variable/chivo-mono";
+
+@theme {
+  /* ── COLOUR ───────────────────────────────────────────── */
+  --color-coal: #fffaf2; /* warm cream page base */
+  --color-soot: #ffffff; /* clean raised surfaces */
+  --color-grease: #e8ded1; /* warm neutral borders */
+  --color-ash: #746a63; /* muted / secondary text */
+  --color-bone: #241c18; /* primary text */
+
+  --color-ember: #d92d28; /* bold quick-service red */
+  --color-flare: #f2a900; /* warm highlight */
+  --color-chilli: #b71f1b; /* sold out, heat level, destructive */
+  --color-pickle: #587a32; /* vegan / veg tag, open status */
+
+  --color-paper: #ffffff; /* card panels */
+  --color-paper-2: #f2e9dd; /* paper shade */
+  --color-inkl: #241f1c; /* text on paper */
+
+  /* ── TYPE ─────────────────────────────────────────────── */
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-body: 'Chivo Variable', system-ui, sans-serif;
+  --font-mono: 'Chivo Mono Variable', ui-monospace, monospace;
+
+  /* ── RADIUS ───────────────────────────────────────────── */
+  --radius-sm: 2px; /* tags, inputs */
+  --radius-md: 4px; /* cards, buttons */
+  --radius-lg: 8px; /* modals only */
+
+  /* ── MOTION ───────────────────────────────────────────── */
+  --ease-sear: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-coal);
+    background-image: radial-gradient(circle at top, rgba(242, 169, 0, 0.08), transparent 28rem);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flare);
+    outline-offset: 2px;
+  }
+}
