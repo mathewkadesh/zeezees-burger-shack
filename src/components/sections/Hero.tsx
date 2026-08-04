@@ -35,7 +35,7 @@ export function Hero() {
           <Button href={ORDER_URL} target="_blank" rel="noreferrer">
             Order Online
           </Button>
-          <Button href="/menu" variant="ghost">
+          <Button href="/menu" variant="ghost" className="border-white/40 text-white hover:border-white">
             See the Menu
           </Button>
         </div>

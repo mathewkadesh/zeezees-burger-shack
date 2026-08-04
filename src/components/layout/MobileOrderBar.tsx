@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Phone } from 'lucide-react'
-import { ORDER_URL, PHONE, PHONE_TEL } from '../../config/site'
+import { PHONE, PHONE_TEL } from '../../config/site'
 import { Button } from '../ui/Button'
 
 export function MobileOrderBar() {
@@ -22,7 +22,7 @@ export function MobileOrderBar() {
 
   return (
     <div className="border-grease bg-coal fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
-      <Button href={ORDER_URL} target="_blank" rel="noreferrer" className="flex-[7] justify-center">
+      <Button href="/menu" className="flex-[7] justify-center">
         Order Online
       </Button>
       <Button
