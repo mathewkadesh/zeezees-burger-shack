@@ -62,12 +62,17 @@ export function Cart() {
           <div className="flex flex-col gap-8">
             <ul className="border-grease divide-grease divide-y rounded-xl border bg-white">
               {lines.map((line) => (
-                <li key={line.slug} className="flex gap-4 p-4 sm:p-5">
-                  <DishImage src={line.image} name={line.name} alt="" className="h-20 w-20 shrink-0" />
-                  <div className="flex flex-1 flex-col justify-between gap-2">
+                <li key={line.slug} className="flex gap-4 p-4 sm:gap-5 sm:p-5">
+                  <DishImage
+                    src={line.image}
+                    name={line.name}
+                    alt=""
+                    className="h-20 w-20 shrink-0 rounded-lg sm:h-24 sm:w-24"
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-inkl font-body text-sm font-semibold sm:text-base">{line.name}</p>
-                      <p className="font-mono text-sm font-bold text-ember whitespace-nowrap">
+                      <p className="text-inkl min-w-0 font-body text-sm font-semibold sm:text-base">{line.name}</p>
+                      <p className="shrink-0 font-mono text-sm font-bold whitespace-nowrap text-ember">
                         {formatPrice(line.price * line.qty)}
                       </p>
                     </div>
@@ -256,7 +261,7 @@ function OrderSummary({
         href={`tel:${PHONE_TEL}`}
         className="text-ash hover:text-ember mt-4 block text-center font-mono text-xs underline underline-offset-4"
       >
-        Prefer to order by phone? Call {PHONE}
+        Prefer to order by phone? Call <span className="whitespace-nowrap">{PHONE}</span>
       </a>
     </aside>
   )

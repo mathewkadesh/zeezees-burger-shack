@@ -17,6 +17,7 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+.claude/
 # AppleDouble sidecar files — this project lives on an exFAT-mounted drive,
 # which generates one of these alongside every real file
 ._*
