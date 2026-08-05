@@ -3,6 +3,7 @@ import { formatPrice } from '../../lib/formatPrice'
 import { Tag } from '../ui/Tag'
 import { Stamp } from '../ui/Stamp'
 import { DishImage } from '../ui/DishImage'
+import { AddToCartButton } from '../cart/AddToCartButton'
 
 export function MenuItemRow({ item }: { item: Item }) {
   const isOut = item.status === 'out'
@@ -44,6 +45,14 @@ export function MenuItemRow({ item }: { item: Item }) {
             <span className="font-semibold text-inkl">Includes:</span> {item.desc}
           </p>
         )}
+        <AddToCartButton
+          slug={item.slug}
+          name={item.name}
+          price={item.price}
+          image={item.image}
+          disabled={isOut}
+          className="mt-3 sm:mt-4"
+        />
       </div>
     </li>
   )

@@ -1,7 +1,7 @@
-import { ORDER_URL } from '../../config/site'
 import { formatPrice } from '../../lib/formatPrice'
 import { SectionHeading } from '../ui/SectionHeading'
 import { DishImage } from '../ui/DishImage'
+import { AddToCartButton } from '../cart/AddToCartButton'
 
 const SIGNATURES = [
   { slug: 'zeezees-classic-smash', name: 'Zeezees Classic Smash', price: 795, image: '/images/zeezees/menu/burgers/zeezees-classic-smash.webp', alt: 'Two-patty smash burger with American cheese, lettuce, tomato and sauces' },
@@ -16,19 +16,14 @@ export function SignatureRow() {
 
       <div className="mt-10 grid gap-6 sm:grid-cols-3">
         {SIGNATURES.map((item) => (
-          <a
-            key={item.slug}
-            href={ORDER_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-col gap-3"
-          >
+          <div key={item.slug} className="group flex flex-col gap-3">
             <DishImage src={item.image} name={item.name} alt={item.alt} className="transition-transform duration-[400ms] group-hover:scale-[1.03]" />
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-body text-base font-semibold text-inkl">{item.name}</span>
               <span className="font-mono text-[1.0625rem] font-bold text-ember">{formatPrice(item.price)}</span>
             </div>
-          </a>
+            <AddToCartButton slug={item.slug} name={item.name} price={item.price} image={item.image} />
+          </div>
         ))}
       </div>
     </section>

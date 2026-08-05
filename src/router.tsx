@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { RootLayout } from './components/layout/RootLayout'
 import { Home } from './pages/Home'
 import { Menu } from './pages/Menu'
+import { Cart } from './pages/Cart'
 import { Deals } from './pages/Deals'
 import { About } from './pages/About'
 import { Gallery } from './pages/Gallery'
@@ -22,6 +23,7 @@ export const router = createBrowserRouter(
       children: [
         { path: '/', element: <Home /> },
         { path: '/menu', element: <Menu /> },
+        { path: '/cart', element: <Cart /> },
         { path: '/deals', element: <Deals /> },
         { path: '/about', element: <About /> },
         { path: '/gallery', element: <Gallery /> },
